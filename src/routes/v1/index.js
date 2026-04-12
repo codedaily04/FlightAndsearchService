@@ -5,6 +5,7 @@ const { FlightMiddleware } = require('../../middlewares/index');
 const CityController = require('../../controller/city-controller');
 const FlightController = require('../../controller/flight-controller');
 const AirportController = require('../../controller/airport-controller');
+const { FlightService } = require('../../services');
 
 const router = express.Router();
 
@@ -24,7 +25,10 @@ router.post(
  
 router.post('/flights', FlightController.create);
 router.get('/flights', FlightController.getAll);
+router.get('/flights/:id',FlightController.get);
+router.patch('/flights/:id', FlightController.update);
 router.post('/airports', AirportController.create);
+
 
 
 

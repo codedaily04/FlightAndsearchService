@@ -5,7 +5,7 @@ const flightService = new FlightService();
 const create = async (req, res) => {
     try {
         //to make sure that end-user is not sending extra-random data, we want to keep and pass the meaning ful info, so we create a filter for that
-        const flighRequestData = {
+        const flightRequestData = {
             flightNumber: req.body.flightNumber,
             airplaneId: req.body.airplaneId,
             departureAirportId: req.body.departureAirportId,
@@ -15,7 +15,7 @@ const create = async (req, res) => {
             price: req.body.price
         }
 
-        const flight = await flightService.createFlight(flighRequestData);
+        const flight = await flightService.createFlight(flightRequestData);
         return res.status(SuccessCodes.CREATED).json({
             data: flight,
             success: true,
@@ -53,7 +53,49 @@ const getAll = async (req, res) => {
     }
 }
 
+const get =async (req,res)=>{
+    try {
+        const response=await flightService.getFlight(req.params.id);
+        return res.status(SuccessCodes.OK).json({
+            data:response,
+            success:true,
+            err:{},
+            message:'SuccessFully fetched the flight'
+        })
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            data: {},
+            success: false,
+            message: 'Not able to fetch the flight',
+            err: error
+        });
+    }
+}
+
+const update=async (req,res)=>{
+    try {
+        const response=await flightService.UpdateFlight(req.params.id,req.body);
+        return res.status(SuccessCodes.OK).json({
+            data:response,
+            success:true,
+            err:{},
+            message:'SuccessFully updated the flight'
+        })
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json({
+            data: {},
+            success: false,
+            message: 'Not able to update the flight',
+            err: error
+        });
+    }
+}
+
 module.exports = {
     create,
-    getAll
+    getAll,
+    get,
+    update
 }

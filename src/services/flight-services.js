@@ -42,6 +42,26 @@ class FlightService {
         
        }
     }
+    //we don't have a function to getFlightId for booking Service micro-service
+    async getFlight(flightId){
+        try{
+            const flight=await this.flightrepository.getFlight(flightId);
+            return flight;
+        } catch(error){
+            console.log("Something went wrong at service layer");
+            throw {error};
+        }
+    }
+
+    async UpdateFlight(flightId, data){
+        try{
+            const response=await this.flightrepository.UpdateFlights(flightId,data);
+            return response;
+        } catch(error){
+            console.log("Something went wrong at service layer");
+            throw {error};
+        }
+    }
 
 }
 
